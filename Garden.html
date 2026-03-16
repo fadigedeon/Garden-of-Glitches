@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garden of Glitches | Innovation Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&family=Inter:wght@400;600&display=swap');
+
+        :root {
+            --glitch-red: #ff4d4d;
+            --bloom-green: #00ff88;
+            --hub-purple: #8800ff;
+        }
+
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .glitch-text {
+            text-shadow: 2px 0 var(--glitch-red), -2px 0 var(--hub-purple);
+            animation: glitch-anim 3s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { text-shadow: 2px 0 var(--glitch-red), -2px 0 var(--hub-purple); }
+            50% { text-shadow: -2px 0 var(--glitch-red), 2px 0 var(--hub-purple); }
+            100% { text-shadow: 1px 0 var(--glitch-red), -1px 0 var(--hub-purple); }
+        }
+
+        .seed-card {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .seed-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--hub-purple);
+            box-shadow: 0 0 30px rgba(136, 0, 255, 0.2);
+        }
+
+        .bloom-effect {
+            animation: bloom 1s forwards;
+        }
+
+        @keyframes bloom {
+            0% { filter: grayscale(1) contrast(1.5); }
+            100% { filter: grayscale(0) contrast(1); box-shadow: 0 0 50px var(--bloom-green); }
+        }
+
+        .roast-bubble {
+            background: #1a1a1a;
+            border-left: 4px solid var(--glitch-red);
+        }
+
+        .ideation-card {
+            background: linear-gradient(145deg, rgba(20,20,20,1) 0%, rgba(10,10,10,1) 100%);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #ff4d4d, #8800ff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <!-- Header -->
+    <header class="max-w-6xl mx-auto text-center py-12 md:py-24">
+        <div class="inline-block px-4 py-1 border border-red-500 text-red-500 rounded-full text-xs font-bold mb-4 tracking-widest uppercase">
+            Campaign Strategy v1.0
+        </div>
+        <h1 class="text-5xl md:text-8xl font-bold mb-6 glitch-text">GARDEN OF GLITCHES</h1>
+        <p class="text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
+            A radical co-creation campaign for the Innovation Hub. We celebrate the "glorious failure" to prove that 
+            <span class="text-white border-b-2 border-purple-500">innovation is a process, not a destination.</span>
+        </p>
+        <div class="mt-10 flex justify-center gap-4">
+            <a href="#demo" class="bg-white text-black px-8 py-3 rounded-full font-bold hover:bg-gray-200 transition">View Demo</a>
+            <a href="#ideation" class="border border-white/20 px-8 py-3 rounded-full font-bold hover:bg-white/10 transition">Full Ideation</a>
+        </div>
+    </header>
+
+    <!-- Interactive Simulation Section -->
+    <section id="demo" class="max-w-6xl mx-auto mb-32 pt-12">
+        <h2 class="text-2xl font-bold mb-12 text-center text-gray-500 uppercase tracking-widest">Interactive Prototype</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start relative">
+            
+            <!-- STAGE 1: THE FAIL -->
+            <div class="flex flex-col items-center">
+                <div class="mb-4 text-red-500 font-mono text-sm uppercase tracking-tighter font-bold">01. The Glitch Submission</div>
+                <div id="fail-card" class="seed-card p-6 rounded-2xl w-full">
+                    <div class="h-48 rounded-lg bg-red-900/20 flex items-center justify-center border-2 border-dashed border-red-500/30 mb-4 overflow-hidden">
+                        <svg id="fail-svg" class="w-20 h-20 text-red-500 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Non-Responsive Layout</h3>
+                    <p class="text-sm text-gray-500">Submission #4029</p>
+                </div>
+                <div class="mt-6 roast-bubble p-4 rounded-xl text-sm italic text-gray-300 w-full shadow-2xl">
+                    <span class="text-red-500 font-bold">AI CRITIC:</span> "This layout is so rigid it makes a Victorian corset look flexible. It’s not 'breaking the grid', it’s actively fighting it."
+                </div>
+            </div>
+
+            <!-- STAGE 2: THE HUB RESCUE -->
+            <div class="flex flex-col items-center pt-20">
+                <div class="mb-4 text-purple-500 font-mono text-sm uppercase tracking-tighter font-bold">02. The Rescue</div>
+                <div class="bg-purple-900/20 border border-purple-500/30 p-8 rounded-full animate-bounce">
+                    <svg class="w-12 h-12 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+                <button onclick="bloom()" class="mt-8 bg-purple-600 hover:bg-purple-500 text-white font-bold py-3 px-8 rounded-full transition-all hover:scale-105 active:scale-95 shadow-lg shadow-purple-500/20">
+                    Apply Innovation
+                </button>
+            </div>
+
+            <!-- STAGE 3: THE BLOOM -->
+            <div class="flex flex-col items-center">
+                <div class="mb-4 text-green-500 font-mono text-sm uppercase tracking-tighter font-bold">03. The Blossom</div>
+                <div id="bloom-card" class="seed-card p-6 rounded-2xl w-full transition-all duration-1000 opacity-30">
+                    <div id="bloom-img" class="h-48 rounded-lg bg-green-900/10 flex items-center justify-center border-2 border-green-500/20 mb-4 transition-all duration-1000">
+                        <svg class="w-20 h-20 text-green-500/20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Fluid Grid System</h3>
+                    <p class="text-sm text-gray-500">Innovation Applied: Tailwind Breakpoints</p>
+                </div>
+                <div id="bloom-success" class="mt-6 bg-green-900/20 border border-green-500/30 p-4 rounded-xl text-sm text-green-400 w-full hidden">
+                    <span class="font-bold">BLOOM REPORT:</span> "The Hub transformed this into a mobile-first powerhouse using CSS Grid and clamping. The failure seeded a reusable template."
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Full Ideation Section -->
+    <section id="ideation" class="max-w-5xl mx-auto py-24 border-t border-white/10">
+        <h2 class="text-4xl md:text-6xl font-bold mb-16 text-center">THE <span class="gradient-text">IDEATION</span></h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+            
+            <!-- Pillar 1 -->
+            <div class="ideation-card p-8 rounded-3xl">
+                <div class="w-12 h-12 bg-red-500/10 text-red-500 rounded-lg flex items-center justify-center mb-6 font-bold text-xl">1</div>
+                <h3 class="text-2xl font-bold mb-4">The Psychological Unlock</h3>
+                <p class="text-gray-400 leading-relaxed mb-6">
+                    Innovation Hubs often feel intimidating. Users see "Experts" and feel "Imposter Syndrome." 
+                    <strong>The Flip:</strong> By asking for failures, we lower the "Activation Energy" required to participate. We don't want your best; we want your worst.
+                </p>
+                <div class="bg-black/40 p-4 rounded-xl border border-white/5 text-sm">
+                    <span class="text-red-400 font-bold uppercase tracking-widest text-xs">The Goal:</span> Radical Vulnerability.
+                </div>
+            </div>
+
+            <!-- Pillar 2 -->
+            <div class="ideation-card p-8 rounded-3xl">
+                <div class="w-12 h-12 bg-purple-500/10 text-purple-500 rounded-lg flex items-center justify-center mb-6 font-bold text-xl">2</div>
+                <h3 class="text-2xl font-bold mb-4">The AI Roast Mechanic</h3>
+                <p class="text-gray-400 leading-relaxed mb-6">
+                    Interactivity needs immediate feedback. The AI Critic serves as the "Gatekeeper of Chaos." It uses wit to validate that the failure is recognized.
+                </p>
+                <ul class="text-sm space-y-2 text-gray-500">
+                    <li class="flex items-center"><span class="w-1.5 h-1.5 bg-purple-500 rounded-full mr-2"></span> Gamifies the submission process</li>
+                    <li class="flex items-center"><span class="w-1.5 h-1.5 bg-purple-500 rounded-full mr-2"></span> Generates shareable social content</li>
+                    <li class="flex items-center"><span class="w-1.5 h-1.5 bg-purple-500 rounded-full mr-2"></span> Breaks the ice with humor</li>
+                </ul>
+            </div>
+
+            <!-- Pillar 3 -->
+            <div class="ideation-card p-8 rounded-3xl">
+                <div class="w-12 h-12 bg-blue-500/10 text-blue-500 rounded-lg flex items-center justify-center mb-6 font-bold text-xl">3</div>
+                <h3 class="text-2xl font-bold mb-4">The Expert "Rescue"</h3>
+                <p class="text-gray-400 leading-relaxed mb-6">
+                    This is where the Hub’s authority is built. We don't just fix; we <strong>pivot</strong>. A bad marketing copy isn't just edited—it's turned into a satirical campaign.
+                </p>
+                <div class="grid grid-cols-2 gap-2 text-xs font-mono uppercase">
+                    <div class="p-2 bg-blue-500/5 text-blue-400 rounded">Live Coding</div>
+                    <div class="p-2 bg-blue-500/5 text-blue-400 rounded">Design Crits</div>
+                    <div class="p-2 bg-blue-500/5 text-blue-400 rounded">Data Re-viz</div>
+                    <div class="p-2 bg-blue-500/5 text-blue-400 rounded">Story Re-spin</div>
+                </div>
+            </div>
+
+            <!-- Pillar 4 -->
+            <div class="ideation-card p-8 rounded-3xl">
+                <div class="w-12 h-12 bg-green-500/10 text-green-500 rounded-lg flex items-center justify-center mb-6 font-bold text-xl">4</div>
+                <h3 class="text-2xl font-bold mb-4">The Ecosystem Growth</h3>
+                <p class="text-gray-400 leading-relaxed mb-6">
+                    Visualizing the Hub's work as a <strong>Garden</strong> (rather than a list) creates a narrative of collective progress. The more glitches solved, the denser the digital forest.
+                </p>
+                <div class="flex items-center gap-4">
+                    <div class="h-2 flex-1 bg-gray-800 rounded-full overflow-hidden">
+                        <div class="h-full bg-green-500 w-3/4 animate-pulse"></div>
+                    </div>
+                    <span class="text-xs text-green-500 font-bold">75% BLOOMED</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Strategy Section -->
+    <section class="max-w-4xl mx-auto space-y-16 pb-24">
+        <h2 class="text-3xl font-bold text-center mb-12">IMPLEMENTATION ROADMAP</h2>
+        <div class="space-y-8">
+            <div class="flex gap-6 items-start">
+                <div class="font-bold text-gray-700 text-4xl">01</div>
+                <div>
+                    <h4 class="font-bold text-xl">The Collection Phase (Week 1)</h4>
+                    <p class="text-gray-400">Launch the "Call for Glitches" on Skillshare Community tabs. Use a simple Typeform that pings a Discord/Slack channel.</p>
+                </div>
+            </div>
+            <div class="flex gap-6 items-start">
+                <div class="font-bold text-gray-700 text-4xl">02</div>
+                <div>
+                    <h4 class="font-bold text-xl">The AI Integration (Continuous)</h4>
+                    <p class="text-gray-400">Set up a basic Zapier automation: Typeform → Gemini API (Roast Persona) → Miro Board. Every submission instantly appears as a "Withered Seed."</p>
+                </div>
+            </div>
+            <div class="flex gap-6 items-start">
+                <div class="font-bold text-gray-700 text-4xl">03</div>
+                <div>
+                    <h4 class="font-bold text-xl">The Live Bloom Events (Weekly)</h4>
+                    <p class="text-gray-400">Hub experts pick 3 "Glitches" and host a 45-minute live Skillshare session "rescuing" them. Post-session, the seeds are updated to flowers.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Call to Action -->
+        <div class="text-center p-12 bg-gradient-to-r from-purple-900/20 via-black to-red-900/20 rounded-3xl border border-white/10 mt-24">
+            <h2 class="text-3xl font-bold mb-4">Start the Bloom</h2>
+            <p class="text-gray-400 mb-8">This campaign humanizes technology and positions your Innovation Hub as the ultimate problem-solving partner.</p>
+            <button class="bg-white text-black font-bold py-4 px-12 rounded-full hover:bg-gray-200 transition-colors uppercase tracking-widest text-sm shadow-xl shadow-white/5">
+                Launch Campaign
+            </button>
+        </div>
+    </section>
+
+    <footer class="text-center py-12 text-gray-600 text-xs uppercase tracking-widest">
+        Innovation Hub Strategy © 2024 • Powered by Creative Failure
+    </footer>
+
+    <script>
+        function bloom() {
+            // Animate Stage 1
+            const failCard = document.getElementById('fail-card');
+            failCard.style.opacity = '0.5';
+            failCard.style.filter = 'grayscale(1)';
+            
+            // Animate Stage 3
+            const bloomCard = document.getElementById('bloom-card');
+            const bloomImg = document.getElementById('bloom-img');
+            const bloomSuccess = document.getElementById('bloom-success');
+            
+            bloomCard.classList.remove('opacity-30');
+            bloomCard.classList.add('bloom-effect');
+            
+            bloomImg.innerHTML = `
+                <svg class="w-24 h-24 text-green-500 transition-all duration-1000" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                </svg>
+            `;
+            bloomImg.style.backgroundColor = 'rgba(0, 255, 136, 0.2)';
+            bloomImg.style.borderColor = '#00ff88';
+
+            setTimeout(() => {
+                bloomSuccess.classList.remove('hidden');
+                bloomSuccess.classList.add('animate-bounce-short');
+                
+                // Scroll to result on mobile
+                if(window.innerWidth < 768) {
+                    bloomSuccess.scrollIntoView({ behavior: 'smooth' });
+                }
+            }, 500);
+        }
+    </script>
+</body>
+</html>
